@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fitness-rolling
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: fitness-rolling
+  template:
+    metadata:
+      labels:
+        app: fitness-rolling
+    spec:
+      containers:
+      - name: fitness-container
+        image: fitness-app:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000
